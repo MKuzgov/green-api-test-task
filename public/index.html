@@ -250,12 +250,20 @@
     }
   }
   document
-    .getElementById("getSettingsButton")
-    .addEventListener("click", getStateInstance)
-    .addEventListener("click", getSettings)
-    .addEventListener("click", sendMessage)
-    .getElementById("sendFileByUrlButton")
-    .addEventListener("click", sendFileByUrl);
+  .getElementById("getSettingsButton")
+  .addEventListener("click", getSettings);
+
+  document
+  .getElementById("getStateInstanceButton")
+  .addEventListener("click", getStateInstance);
+
+  document
+  .getElementById("sendMessageButton")
+  .addEventListener("click", sendMessage);
+
+  document
+  .getElementById("sendFileByUrlButton")
+  .addEventListener("click", sendFileByUrl);
 </script>
 </body>
 </html>
