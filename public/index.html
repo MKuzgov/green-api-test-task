@@ -95,9 +95,27 @@
       showError(error.message);
     }
   }
+    async function getStateInstance() {
+    try {
+      responseTextarea.value = "Выполняется getStateInstance...";
+
+      const response = await fetch(buildMethodUrl("getStateInstance"));
+      const data = await response.json();
+
+      showResponse({
+        method: "getStateInstance",
+        httpStatus: response.status,
+        ok: response.ok,
+        response: data
+      });
+    } catch (error) {
+      showError(error.message);
+    }
+  }
 
   document
     .getElementById("getSettingsButton")
+    .addEventListener("click", getStateInstance)
     .addEventListener("click", getSettings);
 </script>
 </body>
