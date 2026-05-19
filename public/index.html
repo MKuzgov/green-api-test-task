@@ -8,24 +8,97 @@
   <h1>GREEN-API Test Task</h1>
 
   <label>
-    idInstance
+    idInstance:
     <input id="idInstance" type="text" />
   </label>
 
   <br /><br />
 
   <label>
-    ApiTokenInstance
+    ApiTokenInstance:
     <input id="apiTokenInstance" type="password" />
   </label>
 
   <br /><br />
 
-  <button>getSettings</button>
-  <button>getStateInstance</button>
+  <button id="getSettingsButton">getSettings</button>
+  <button id="getStateInstanceButton">getStateInstance</button>
 
   <br /><br />
 
-  <textarea readonly placeholder="API response will be here"></textarea>
+  <label>
+    Ответ:
+    <br />
+    <textarea id="response" readonly rows="20" cols="80"></textarea>
+  </label>
+  <script>
+  const apiUrl = "https://api.green-api.com";
+
+  const idInstanceInput = document.getElementById("idInstance");
+  const apiTokenInstanceInput = document.getElementById("apiTokenInstance");
+  const responseTextarea = document.getElementById("response");
+
+  function showResponse(data) {
+    responseTextarea.value = JSON.stringify(data, null, 2);
+  }
+
+  function showError(message) {
+    showResponse({
+      error: message
+    });
+  }
+
+  function getCredentials() {
+    const idInstance = idInstanceInput.value.trim();
+    const apiTokenInstance = apiTokenInstanceInput.value.trim();
+
+    if (!idInstance) {
+      throw new Error("Заполните idInstance");
+    }
+
+    if (!apiTokenInstance) {
+      throw new Error("Заполните ApiTokenInstance");
+    }
+
+    return {
+      idInstance: idInstance,
+      apiTokenInstance: apiTokenInstance
+    };
+  }
+
+  function buildMethodUrl(methodName) {
+    const credentials = getCredentials();
+
+    return apiUrl
+      + "/waInstance"
+      + credentials.idInstance
+      + "/"
+      + methodName
+      + "/"
+      + credentials.apiTokenInstance;
+  }
+
+  async function getSettings() {
+    try {
+      responseTextarea.value = "Выполняется getSettings...";
+
+      const response = await fetch(buildMethodUrl("getSettings"));
+      const data = await response.json();
+
+      showResponse({
+        method: "getSettings",
+        httpStatus: response.status,
+        ok: response.ok,
+        response: data
+      });
+    } catch (error) {
+      showError(error.message);
+    }
+  }
+
+  document
+    .getElementById("getSettingsButton")
+    .addEventListener("click", getSettings);
+</script>
 </body>
 </html>
