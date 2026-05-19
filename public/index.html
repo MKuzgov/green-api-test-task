@@ -23,6 +23,24 @@
 
   <button id="getSettingsButton">getSettings</button>
   <button id="getStateInstanceButton">getStateInstance</button>
+  <hr />
+
+  <label>
+    Номер получателя:
+    <input id="phoneMessage" type="text" placeholder="Например: 77771234567" />
+  </label>
+
+  <br /><br />
+
+  <label>
+    Сообщение:
+    <br />
+    <textarea id="message" rows="4" cols="40">Hello from GREEN-API page</textarea>
+  </label>
+
+  <br /><br />
+
+  <button id="sendMessageButton">sendMessage</button>
 
   <br /><br />
 
@@ -78,6 +96,26 @@
       + credentials.apiTokenInstance;
   }
 
+  function buildChatIdFromPhone(inputId) {
+    const phone = document.getElementById(inputId).value.trim();
+
+    if (!phone) {
+      throw new Error("Введите номер получателя");
+    }
+
+    if (phone.includes("@c.us")) {
+      return phone;
+    }
+
+    const digitsOnly = phone.replace(/\D/g, "");
+
+    if (!digitsOnly) {
+      throw new Error("Номер должен содержать цифры");
+    }
+
+    return digitsOnly + "@c.us";
+  }
+
   async function getSettings() {
     try {
       responseTextarea.value = "Выполняется getSettings...";
@@ -113,10 +151,45 @@
     }
   }
 
+  async function sendMessage() {
+    try {
+      responseTextarea.value = "Выполняется sendMessage...";
+
+      const chatId = buildChatIdFromPhone("phoneMessage");
+      const message = document.getElementById("message").value.trim();
+
+      if (!message) {
+        throw new Error("Введите текст сообщения");
+      }
+
+      const response = await fetch(buildMethodUrl("sendMessage"), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          chatId: chatId,
+          message: message
+        })
+      });
+
+      const data = await response.json();
+
+      showResponse({
+        method: "sendMessage",
+        httpStatus: response.status,
+        ok: response.ok,
+        response: data
+      });
+    } catch (error) {
+      showError(error.message);
+    }
+  }
   document
     .getElementById("getSettingsButton")
     .addEventListener("click", getStateInstance)
-    .addEventListener("click", getSettings);
+    .addEventListener("click", getSettings)
+    .addEventListener("click", sendMessage);
 </script>
 </body>
 </html>
