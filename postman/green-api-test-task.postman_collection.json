@@ -1,0 +1,91 @@
+{
+	"info": {
+		"_postman_id": "449671cd-a938-4ed6-bf31-4d159a141a61",
+		"name": "GREEN-API Test Task",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "52320538",
+		"_collection_link": "https://mkuzgov11-2224225.postman.co/workspace/casssuzy's-Workspace~0ee39a82-514c-486a-8ccf-ac1027b61431/collection/52320538-449671cd-a938-4ed6-bf31-4d159a141a61?action=share&source=collection_link&creator=52320538"
+	},
+	"item": [
+		{
+			"name": "getSettings",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{apiUrl}}/waInstance{{idInstance}}/getSettings/{{apiTokenInstance}}",
+					"host": [
+						"{{apiUrl}}"
+					],
+					"path": [
+						"waInstance{{idInstance}}",
+						"getSettings",
+						"{{apiTokenInstance}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getStateInstance",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{apiUrl}}/waInstance{{idInstance}}/getStateInstance/{{apiTokenInstance}}",
+					"host": [
+						"{{apiUrl}}"
+					],
+					"path": [
+						"waInstance{{idInstance}}",
+						"getStateInstance",
+						"{{apiTokenInstance}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "sendMessage",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"chatId\": \"{{phone}}@c.us\",\n  \"message\": \"коннект\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{apiUrl}}/waInstance{{idInstance}}/sendMessage/{{apiTokenInstance}}",
+					"host": [
+						"{{apiUrl}}"
+					],
+					"path": [
+						"waInstance{{idInstance}}",
+						"sendMessage",
+						"{{apiTokenInstance}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "sendFileByUrl",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		}
+	]
+}
