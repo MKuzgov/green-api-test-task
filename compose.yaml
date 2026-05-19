@@ -1,0 +1,14 @@
+services:
+  green-api-page:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: green-api-test-task:local
+    container_name: green-api-page
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
