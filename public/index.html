@@ -41,6 +41,30 @@
   <br /><br />
 
   <button id="sendMessageButton">sendMessage</button>
+  <hr />
+
+  <label>
+    Номер получателя для файла:
+    <input id="phoneFile" type="text" placeholder="Например: 77771234567" />
+  </label>
+
+  <br /><br />
+
+  <label>
+    URL файла:
+    <input id="urlFile" type="text" placeholder="https://example.com/file.jpg" />
+  </label>
+
+  <br /><br />
+
+  <label>
+    Имя файла:
+    <input id="fileName" type="text" placeholder="file.jpg" />
+  </label>
+
+  <br /><br />
+
+  <button id="sendFileByUrlButton">sendFileByUrl</button>
 
   <br /><br />
 
@@ -133,7 +157,7 @@
       showError(error.message);
     }
   }
-    async function getStateInstance() {
+  async function getStateInstance() {
     try {
       responseTextarea.value = "Выполняется getStateInstance...";
 
@@ -185,11 +209,53 @@
       showError(error.message);
     }
   }
+  async function sendFileByUrl() {
+    try {
+      responseTextarea.value = "Выполняется sendFileByUrl...";
+
+      const chatId = buildChatIdFromPhone("phoneFile");
+      const urlFile = document.getElementById("urlFile").value.trim();
+      const fileName = document.getElementById("fileName").value.trim();
+
+      if (!urlFile) {
+        throw new Error("Введите URL файла");
+      }
+
+      if (!fileName) {
+        throw new Error("Введите имя файла");
+      }
+
+      const response = await fetch(buildMethodUrl("sendFileByUrl"), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          chatId: chatId,
+          urlFile: urlFile,
+          fileName: fileName
+        })
+      });
+
+      const data = await response.json();
+
+      showResponse({
+        method: "sendFileByUrl",
+        httpStatus: response.status,
+        ok: response.ok,
+        response: data
+      });
+    } catch (error) {
+      showError(error.message);
+    }
+  }
   document
     .getElementById("getSettingsButton")
     .addEventListener("click", getStateInstance)
     .addEventListener("click", getSettings)
-    .addEventListener("click", sendMessage);
+    .addEventListener("click", sendMessage)
+    .getElementById("sendFileByUrlButton")
+    .addEventListener("click", sendFileByUrl);
 </script>
 </body>
 </html>
